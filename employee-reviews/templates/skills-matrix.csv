@@ -1,0 +1,3 @@
+employee,job_type,skill,self_level,confirmed_level,confirmed_by,confirmed_date,notes
+Sample: Jane Doe,Carpenter,Cabinet install (uppers & lowers),4,4,Manager name,2026-12-01,Can run a full kitchen solo; good trainer
+Sample: Jane Doe,Carpenter,Stairs & railings,2,1,Manager name,2026-12-01,Pair with a lead

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMC Employee Reviews</title>
+<meta name="claude:search" content="A phone-friendly set of fillable employee review forms for a construction company: a skills and capabilities profile for scheduling, a self-review, a peer review and a manager review with an attendance summary from time cards and a raise recommendation. Pick a form and a job type (carpenter, drywall, office, foreman, laborer), fill it in, then email, text or copy the results. Managers can build a link to text or email a form to an employee.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, direct shop-floor paperwork that a field crew can fill out on a phone in two minutes.
+   IDEA: a job-site clipboard form: numbered sections, hard rules, a safety-orange tab for what matters.
+   PICTURE: the working form itself, at the top, under a short title bar.
+   COLOUR and TYPE: white sheet, charcoal ink, safety orange accent, blueprint blue support; Archivo throughout.
+   LAYOUT: one calm column (max 760px), sticky form switcher, big 44px tap targets, stacks naturally on phones. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef0f2,#121416);--sheet:light-dark(#ffffff,#1b1e21);--ink:light-dark(#1d2125,#eceef0);
+--mute:light-dark(#5b636b,#a3abb3);--line:light-dark(#d5d9dd,#33383d);--or:#e8590c;--or2:light-dark(#fff1e8,#3a2314);
+--bl:light-dark(#1f5fbf,#78a8ff);--bl2:light-dark(#e9f0fb,#1a2639);--ok:light-dark(#1d7a3a,#5fd08a);--bad:light-dark(#b42318,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--ink);color:var(--sheet);padding:18px max(4vw,16px) 0}
+header h1{margin:0;font-size:clamp(24px,5vw,34px);line-height:1.05;font-weight:800}
+header p{margin:4px 0 12px;color:color-mix(in srgb,var(--sheet) 70%,transparent);font-size:14px}
+nav{display:flex;gap:4px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--ink);padding:0 max(4vw,16px)}
+nav a{flex:none;color:var(--sheet);text-decoration:none;padding:12px 14px;font-weight:600;font-size:15px;border-bottom:4px solid transparent}
+nav a[aria-current]{border-color:var(--or)}
+main{max-width:760px;margin:0 auto;padding:16px 12px 80px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:18px;margin:0 0 14px}
+.card h2{margin:0 0 4px;font-size:20px;display:flex;gap:10px;align-items:baseline}
+.card h2 b{background:var(--or);color:#fff;border-radius:6px;padding:0 8px;font-size:15px}
+.hint{color:var(--mute);font-size:14px;margin:2px 0 10px}
+.intro{border-left:6px solid var(--or);background:var(--or2)}
+.intro h2{font-size:22px}
+label.f{display:block;margin:14px 0 4px;font-weight:600}
+label.f i{color:var(--or);font-style:normal}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=number],select,textarea{
+ width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:96px;resize:vertical}
+:focus-visible{outline:3px solid var(--bl);outline-offset:2px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 12px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1 1 auto;position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;font-size:15px;text-align:center;cursor:pointer;background:var(--sheet)}
+.seg input:checked+span{background:var(--bl);border-color:var(--bl);color:#fff;font-weight:600}
+.seg input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:6px}
+.checks label{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 10px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.checks input{width:22px;height:22px;accent-color:var(--bl);flex:none}
+.item{padding:12px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item>div:first-child{font-weight:600;margin-bottom:6px}
+.legend{font-size:13px;color:var(--mute);display:grid;gap:2px;margin:6px 0 4px;padding:10px;background:var(--bl2);border-radius:8px}
+.cg{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:8px;align-items:end}
+.cg small{display:block;color:var(--mute);font-size:13px}
+.calc{background:var(--bl2);border-radius:8px;padding:12px 14px;margin-top:12px}
+.calc dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0}
+.calc dd{margin:0;font-weight:800;text-align:right;white-space:nowrap}
+.verdict{font-size:22px;font-weight:800;margin:4px 0}
+.verdict.ok{color:var(--ok)}.verdict.bad{color:var(--bad)}
+.why{margin:6px 0 0;padding-left:20px;font-size:14px}
+button,.btn{font:inherit;font-weight:600;font-size:16px;min-height:48px;padding:10px 18px;border-radius:8px;border:2px solid var(--ink);background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+button.go{background:var(--or);border-color:var(--or);color:#fff;width:100%;font-size:18px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.acts>*{flex:1 1 140px}
+pre{white-space:pre-wrap;background:var(--bg);border-radius:8px;padding:12px;font:14px/1.45 ui-monospace,Menlo,monospace;max-height:340px;overflow:auto}
+details.send{margin-bottom:14px}
+details.send summary{cursor:pointer;font-weight:800;font-size:17px;min-height:44px;display:flex;align-items:center}
+.msg{font-size:14px;color:var(--ok);min-height:20px;margin-top:6px}
+.muted{color:var(--mute);font-size:13px}
+[hidden]{display:none!important}
+@media print{nav,header,.acts,details.send,button{display:none!important}body{background:#fff}.card{border:0}}
+@media(prefers-reduced-motion:no-preference){.seg span,.checks label{transition:background .12s,border-color .12s}}
+</style>
+</head>
+<body>
+<header>
+ <h1>CMC Employee Reviews</h1>
+ <p>Raises are earned by getting better, not by time served.</p>
+</header>
+<nav id="nav" aria-label="Forms"></nav>
+<main>
+ <details class="card send" id="send">
+  <summary>Managers: send a form by text or email</summary>
+  <p class="hint">Fill this in to make a link that opens the right form for the right job. Answers come back to the email or mobile number you enter here.</p>
+  <div class="row">
+   <div><label class="f" for="s_form">Form</label><select id="s_form"></select></div>
+   <div><label class="f" for="s_role">Job type</label><select id="s_role"></select></div>
+  </div>
+  <label class="f" for="s_about">Employee being reviewed</label>
+  <input type="text" id="s_about" placeholder="Needed for peer reviews">
+  <div class="row">
+   <div><label class="f" for="s_rmail">Send answers to (email)</label><input type="email" id="s_rmail"></div>
+   <div><label class="f" for="s_rsms">Send answers to (mobile)</label><input type="tel" id="s_rsms"></div>
+  </div>
+  <div class="row">
+   <div><label class="f" for="s_tphone">Recipient's mobile</label><input type="tel" id="s_tphone"></div>
+   <div><label class="f" for="s_tmail">Recipient's email</label><input type="email" id="s_tmail"></div>
+  </div>
+  <div class="acts"><a class="btn" id="s_text">Text link</a><a class="btn" id="s_email">Email link</a><button type="button" id="s_copy">Copy link</button></div>
+  <p class="muted" id="s_link"></p>
+  <p class="muted">The link only works for field staff once this page is hosted at a public web address (see README). If texting or email doesn't open on your device, use Copy link and paste it into a message.</p>
+ </details>
+
+ <form id="form" novalidate></form>
+
+ <section class="card" id="done" hidden>
+  <h2>Done. Now send it in.</h2>
+  <p class="hint" id="doneHint">Tap Email or Text to send your answers to CMC. If neither opens, tap Copy and paste the answers into a message.</p>
+  <div class="acts">
+   <a class="btn" id="d_email">Email</a><a class="btn" id="d_text">Text</a>
+   <button type="button" id="d_copy">Copy</button><button type="button" id="d_dl">Save file</button>
+  </div>
+  <p class="msg" id="d_msg" role="status"></p>
+  <pre id="summary"></pre>
+  <div class="acts"><button type="button" id="d_back">Back to the form</button><button type="button" id="d_new">Start a new one</button></div>
+ </section>
+</main>
+
+<script>
+{
+/* ---------- Job types: skills (for scheduling) and competencies (for ratings) ---------- */
+const COMMON = ['Quality of work','Productivity / speed','Safety','Reliability & attendance','Teamwork','Communication','Takes initiative & ownership','Care of tools, equipment & jobsite'];
+const ROLES = {
+ carpenter:{name:'Carpenter',
+  skills:['Reading plans & layout','Rough framing (walls, floors)','Roof framing & trusses','Blocking & backing','Window install','Door install (pre-hung & slab)','Interior trim & casing','Base & crown molding','Cabinet install (uppers & lowers)','Countertop install','Stairs & railings','Decks & exterior framing','Siding & exterior trim','Finish hardware','Concrete forms','Demolition'],
+  comps:['Accuracy (measure, level, plumb, square)','Finish carpentry quality','Works from plans without help']},
+ drywall:{name:'Drywall / Finisher',
+  skills:['Hanging walls','Hanging ceilings','Drywall lift & stilts','Metal stud framing','Corner bead','Taping & mudding by hand','Automatic taping tools','Level 4 finish','Level 5 / skim coat','Texture (orange peel, knockdown)','Patching & repairs','Fire-rated assemblies','Sanding & prep for paint','Acoustical ceiling grid','Estimating sheets & materials'],
+  comps:['Finish quality (no ridges, flashing or callbacks)','Production rate (sheets hung, coats finished)','Protects finished work & keeps site clean']},
+ office:{name:'Office / Admin',
+  skills:['Phones & front desk','Customer communication','Scheduling crews','Time cards & payroll','Accounts payable','Accounts receivable & billing','Job costing','Estimating & takeoffs','Purchasing & material orders','Permits & inspections','Accounting software (e.g. QuickBooks)','Excel / spreadsheets','Submittals & document control','HR & onboarding paperwork','Marketing & social media'],
+  comps:['Accuracy & attention to detail','Organization & follow-through','Customer service','Software & systems skills']},
+ foreman:{name:'Foreman / Lead',
+  skills:['Running a crew day to day','Scheduling & sequencing work','Reading plans & specs','Material takeoffs & ordering','Quality control & punch lists','Toolbox talks & safety meetings','Client / GC communication','Coordinating subcontractors','Training new workers','Daily reports & approving time','Solving problems on site'],
+  comps:['Crew leadership','Keeps jobs on schedule & on budget','Plans ahead (materials, people, inspections)','Develops & trains people']},
+ laborer:{name:'General Laborer / Apprentice',
+  skills:['Site cleanup & housekeeping','Loading & material handling','Demolition','Power tool safety','Ladders & scaffolds','Measuring & cutting','Insulation','Helping carpenters','Helping drywall crew','Site prep & snow removal','Driving a company vehicle'],
+  comps:['Work ethic & hustle','How fast they learn','Follows instructions']}
+};
+const LEVELS = ['0 · Not yet','1 · Learning','2 · With guidance','3 · On my own','4 · Can lead & teach'];
+const PEER = ['Quality of their work','Shows up on time & ready','Works safely','Team player, helps others','Communicates clearly','Skill level for their job','Work ethic'];
+const SCALE = '1 Below expectations · 2 Developing · 3 Solid, on their own · 4 Strong · 5 Expert, can teach it';
+const YN = ['Yes','Sometimes','No'];
+
+/* ---------- Form definitions. Field: [type, id, label, opts] ---------- */
+const FORMS = {
+ profile:{tab:'Skills profile',title:'Skills & Capabilities Profile',
+  intro:'Tell us what you can do and how much help you need. We use this to put the right people on the right jobs. Be honest: saying "with guidance" is better than being put on a job alone that you are not ready for.',
+  sections:r=>[
+   ['About you',[['text','name','Full name',{req:1}],['text','pref','Name you go by'],['tel','phone','Mobile number',{req:1}],['email','email','Email'],['date','hire','Hire date'],['number','yrs','Years of experience in this trade'],['text','lang','Languages you speak']]],
+   ['Certifications, licenses & equipment',[
+    ['checks','certs','Check everything you currently hold',{opts:['OSHA 10','OSHA 30','First aid / CPR','Forklift / telehandler','Aerial or scissor lift','Scaffold','Fall protection','Lead-safe (RRP)',"Driver's license",'CDL']}],
+    ['text','certOther','Other certifications or licenses'],
+    ['seg','vehicle','Do you have reliable transportation?',{opts:['Yes','No']}],
+    ['seg','hand','Own hand tools?',{opts:['Yes','Some','No']}],
+    ['seg','power','Own power tools?',{opts:['Yes','Some','No']}]]],
+   ['Availability',[
+    ['checks','days','Days you can work',{opts:['Mon','Tue','Wed','Thu','Fri','Sat','Sun']}],
+    ['seg','ot','Overtime?',{opts:YN}],
+    ['seg','travel','Out-of-town or remote jobs?',{opts:YN}],
+    ['textarea','limits','Anything that limits what jobs or hours we can give you? (You do not need to say why.)']]],
+   ['Your skills: '+r.name,[
+    ['legend','',LEVELS.map(l=>l).join('  ·  ')],
+    ['skills','sk','',{items:r.skills,opts:LEVELS}],
+    ['textarea','skOther','Skills from other trades (e.g. a carpenter who also hangs drywall, paints, does tile)']]],
+   ['Strengths & goals',[
+    ['textarea','best',"What are you best at? What job would you pick if you could choose?",{req:1}],
+    ['seg','style','Do you work best',{opts:['On my own','Either way','With a crew']}],
+    ['textarea','learn','What do you want to learn next?'],
+    ['textarea','else','Anything else we should know for scheduling?']]]]},
+
+ self:{tab:'Self-review',title:'Self-Review',
+  intro:'This is your chance to show us how you have grown. Raises at CMC come from getting better, not from time on the job, so give real examples: jobs, tasks, numbers, certifications.',
+  sections:r=>[
+   ['Your info',[['text','name','Full name',{req:1}],['text','period','Review period (e.g. Jan 2026 – Dec 2026)']]],
+   ['Rate yourself',[['legend','',SCALE],...[...COMMON,...r.comps].map((c,i)=>['rate','c'+i,c])]],
+   ['How you grew this period',[
+    ['textarea','grew',"What can you do now that you couldn't do (or needed help with) at your last review? Be specific.",{req:1}],
+    ['textarea','wins','Your best work or biggest accomplishments this period',{req:1}],
+    ['textarea','training','New certifications, training or skills learned'],
+    ['textarea','struggle','Where did you struggle or come up short?'],
+    ['textarea','lastGoals','Goals from your last review: how did you do on each one?']]],
+   ['Looking ahead',[
+    ['textarea','goals','Your goals for the next period',{req:1}],
+    ['textarea','need','What do you need from CMC to get there (training, tools, a mentor, different jobs)?'],
+    ['textarea','raise','Why do you believe you have earned a raise? Point to growth, not time.',{req:1}]]]]},
+
+ peer:{tab:'Peer review',title:'Peer Review',
+  intro:'Your co-worker is up for review and we want your honest view. Your answers are confidential: the employee only sees a summary of what several people said, never your name. Be fair and specific.',
+  sections:r=>[
+   ['About this review',[
+    ['text','about','Who are you reviewing?',{req:1}],
+    ['text','reviewer','Your name (kept confidential)'],
+    ['seg','often','How often did you work with them in the last 6 months?',{opts:['Daily','Weekly','A few times','Rarely'],req:1}]]],
+   ['Ratings',[['legend','',SCALE+'. Skip any you are not sure about.'],...PEER.map((c,i)=>['rate','p'+i,c])]],
+   ['In your own words',[
+    ['textarea','strong','What do they do really well?',{req:1}],
+    ['textarea','improve','One thing that would make them better at their job',{req:1}],
+    ['seg','better','Have they gotten better over the last year?',{opts:['A lot','Some','About the same','Worse','Not sure']}],
+    ['textarea','betterHow','How? Give an example if you can.'],
+    ['seg','crew','Would you want them on your crew or team?',{opts:['Yes','Maybe','No']}],
+    ['textarea','crewWhy','Why?'],
+    ['textarea','else','Anything else management should know?']]]]},
+
+ manager:{tab:'Manager review',title:'Manager Review & Raise Recommendation',
+  intro:'Fill this in after you have the skills profile, self-review, peer reviews and the attendance numbers from the time cards. Score this period, enter last review\'s score next to it, and the form shows the growth and the suggested raise outcome. The owner makes the final decision.',
+  sections:r=>[
+   ['Employee',[['text','name','Employee name',{req:1}],['text','mgr','Reviewed by',{req:1}],['date','date','Review date'],['text','period','Review period'],
+    ['seg','type','Review type',{opts:['Annual','90-day','Development check-in','Early review']}]]],
+   ['Competency scores: this period vs. last review',[['legend','',SCALE],['comp','mc','',{items:[...COMMON,...r.comps]}]]],
+   ['Attendance (from time cards)',[
+    ['legend','','Pull these from the time cards for the review period. Late = clocked in more than 7 minutes after scheduled start.'],
+    ['row',[['number','months','Months in period',{val:12}],['number','sched','Scheduled workdays'],['number','worked','Days worked']]],
+    ['row',[['number','exc','Excused absences'],['number','unexc','Unexcused absences'],['number','ncns','No-call / no-shows']]],
+    ['row',[['number','late','Late arrivals'],['number','early','Early departures (unapproved)'],['number','punch','Missed or corrected punches']]],
+    ['calc','attCalc']]],
+   ['Growth evidence',[
+    ['number','skUp','Skills moved up at least one independence level (confirmed by you)'],
+    ['text','newCert','New job-related certifications this period'],
+    ['seg','lead','Took on a lead role or moved up a job type?',{opts:['Yes','No']}],
+    ['seg','warn','Disciplinary record this period',{opts:['None','Verbal only','Written warning','Final warning, unresolved']}],
+    ['textarea','peers','Peer review themes (no names)'],
+    ['textarea','selfNotes','Notes on the self-review: do you agree with how they rated themselves?']]],
+   ['Recommendation',[
+    ['calc','recCalc'],
+    ['seg','rec','Your recommendation',{opts:['Exceptional growth','Raise eligible','Not eligible this cycle'],req:1}],
+    ['textarea','recWhy','Reasons, tied to the evidence above',{req:1}],
+    ['textarea','goals','2–3 measurable goals for next period (these are the measuring stick for the next raise)',{req:1}],
+    ['textarea','plan','Development plan (required if not eligible): targets and 90-day check-in date']]],
+   ['Owner decision & sign-off',[
+    ['seg','owner','Owner decision',{opts:['Approved as recommended','Changed','Deferred']}],
+    ['textarea','ownerNotes','Owner notes (raise amount, effective date)'],
+    ['row',[['text','empSign','Employee signature (type name)'],['date','empDate','Date']]],
+    ['row',[['text','mgrSign','Manager signature (type name)'],['date','mgrDate','Date']]]]]]}
+};
+
+/* ---------- helpers ---------- */
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const qs=new URLSearchParams(location.search);
+let cur={form:'profile',role:'carpenter'};
+const reply={email:qs.get('reply')||'',sms:qs.get('sms')||''};
+
+/* ---------- rendering ---------- */
+const req=o=>o&&o.req?' required':'';
+const star=o=>o&&o.req?' <i>*</i>':'';
+function field(f){
+ const [t,id,label,o={}]=f;
+ if(t==='row')return `<div class="row">${id.map(field).join('')}</div>`;
+ if(t==='legend')return `<div class="legend">${esc(label)}</div>`;
+ if(t==='calc')return `<div class="calc" id="${id}"></div>`;
+ if(t==='textarea')return `<label class="f" for="${id}">${esc(label)}${star(o)}</label><textarea id="${id}" name="${id}"${req(o)}></textarea>`;
+ if(t==='seg')return `<label class="f">${esc(label)}${star(o)}</label><div class="seg" role="radiogroup">${o.opts.map((v,i)=>`<label><input type="radio" name="${id}" value="${esc(v)}"${i?'':req(o)}><span>${esc(v)}</span></label>`).join('')}</div>`;
+ if(t==='checks')return `<label class="f">${esc(label)}</label><div class="checks">${o.opts.map(v=>`<label><input type="checkbox" name="${id}" value="${esc(v)}">${esc(v)}</label>`).join('')}</div>`;
+ if(t==='rate')return `<div class="item"><div>${esc(label)}</div><div class="seg">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${id}" value="${n}"><span>${n}</span></label>`).join('')}</div></div>`;
+ if(t==='skills')return o.items.map((s,i)=>`<div class="item"><div>${esc(s)}</div><div class="seg">${o.opts.map((l,n)=>`<label><input type="radio" name="${id}${i}" value="${n}"><span>${esc(l)}</span></label>`).join('')}</div></div>`).join('');
+ if(t==='comp')return o.items.map((s,i)=>`<div class="item"><div class="cg"><div>${esc(s)}<div class="seg" style="margin-top:6px">${[1,2,3,4,5].map(n=>`<label><input type="radio" name="${id}${i}" value="${n}"><span>${n}</span></label>`).join('')}</div></div><div><label for="${id}L${i}"><small>Last review</small></label><input type="number" min="1" max="5" step="0.5" id="${id}L${i}" name="${id}L${i}" inputmode="decimal"></div></div></div>`).join('');
+ const ty=t==='number'?'number" inputmode="numeric" min="0':t;
+ return `<label class="f" for="${id}">${esc(label)}${star(o)}</label><input type="${ty}" id="${id}" name="${id}"${o.val!=null?` value="${o.val}"`:''}${req(o)}>`;
+}
+const roleOpts=()=>Object.entries(ROLES).map(([k,r])=>`<option value="${k}">${esc(r.name)}</option>`).join('');
+const formOpts=()=>Object.entries(FORMS).map(([k,f])=>`<option value="${k}">${esc(f.title)}</option>`).join('');
+const key=()=>'cmcrev:'+cur.form+':'+cur.role;
+
+function render(){
+ const F=FORMS[cur.form],R=ROLES[cur.role];
+ $('nav').innerHTML=Object.entries(FORMS).map(([k,f])=>`<a href="#${k}"${k===cur.form?' aria-current="page"':''}>${esc(f.tab)}</a>`).join('');
+ const secs=F.sections(R);
+ $('form').innerHTML=`<section class="card intro"><h2>${esc(F.title)}</h2><p class="hint" style="color:inherit">${esc(F.intro)}</p>
+  <label class="f" for="role">Job type</label><select id="role">${roleOpts()}</select>
+  <p class="muted">Questions marked <b style="color:var(--or)">*</b> are required. Your answers save on this device as you go.</p></section>`+
+  secs.map(([h,fs],i)=>`<section class="card"><h2><b>${i+1}</b>${esc(h)}</h2>${fs.map(field).join('')}</section>`).join('')+
+  `<button class="go" type="submit">Finish &amp; send</button>`;
+ $('role').value=cur.role;
+ restore();
+ if(cur.form==='peer'&&qs.get('about')&&!$('about').value)$('about').value=qs.get('about');
+ calc();
+ $('done').hidden=true;$('form').hidden=false;
+}
+
+/* ---------- save / restore drafts ---------- */
+function data(){const fd=new FormData($('form')),o={};for(const k of new Set(fd.keys())){const v=fd.getAll(k).filter(x=>x!=='');if(v.length)o[k]=v.length>1||document.querySelector(`[name="${k}"][type=checkbox]`)?v:v[0]}return o}
+function restore(){
+ const d=store.get(key());if(!d)return;
+ for(const [k,v] of Object.entries(d)){
+  for(const el of document.getElementsByName(k)){
+   if(el.type==='radio'||el.type==='checkbox')el.checked=[].concat(v).includes(el.value);else el.value=v;
+  }
+ }
+}
+
+/* ---------- manager calculations ---------- */
+let rec={};
+function calc(){
+ if(cur.form!=='manager')return;
+ const d=data(),n=k=>+d[k]||0,items=[...COMMON,...ROLES[cur.role].comps];
+ const now=[],last=[];
+ items.forEach((_,i)=>{if(d['mc'+i])now.push(+d['mc'+i]);if(d['mc'+i]&&d['mcL'+i])last.push([+d['mc'+i],+d['mcL'+i]])});
+ const avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
+ const avgNow=now.length?avg(now):null;
+ const growth=last.length?avg(last.map(x=>x[0]))-avg(last.map(x=>x[1])):null;
+ const mo=n('months')||12,base=n('sched')-n('exc');
+ const rate=base>0&&d.worked!=null?n('worked')/base*100:null;
+ const unY=n('unexc')*12/mo,lateQ=n('late')/(mo/3);
+ let att='Enter time card numbers';
+ if(rate!=null){
+  if(rate>=95&&unY<=3&&n('ncns')===0&&lateQ<=3)att='Meets standard';
+  else if(rate<90||unY>=7||n('ncns')>=2||lateQ>=7)att='Below standard';
+  else att='Needs improvement';
+ }
+ $('attCalc').innerHTML=`<dl><dt>Attendance rate</dt><dd>${rate==null?'—':rate.toFixed(1)+'%'}</dd>
+  <dt>Unexcused absences, per year</dt><dd>${unY.toFixed(1)}</dd><dt>Lates per quarter</dt><dd>${lateQ.toFixed(1)}</dd>
+  <dt>Attendance rating</dt><dd>${esc(att)}</dd></dl>`;
+ const attOk=att==='Meets standard',warn=d.warn||'None',lead=d.lead==='Yes';
+ const growthOk=(growth!=null&&growth>=0.3)||n('skUp')>=2||!!(d.newCert||'').trim();
+ let v,cls;
+ if(avgNow==null){v='Score the competencies to see a recommendation';cls=''}
+ else if(avgNow>=4&&((growth!=null&&growth>=0.75)||lead)&&attOk&&(warn==='None'||warn==='Verbal only')){v='Exceptional growth';cls='ok'}
+ else if(avgNow>=3&&growthOk&&attOk&&!warn.startsWith('Final')){v='Raise eligible';cls='ok'}
+ else{v='Not eligible this cycle';cls='bad'}
+ const ck=(b,t)=>`<li>${b?'✔':'✘'} ${esc(t)}</li>`;
+ rec={avgNow,growth,rate,att,v};
+ $('recCalc').innerHTML=`<dl><dt>Average score this period</dt><dd>${avgNow==null?'—':avgNow.toFixed(2)}</dd>
+  <dt>Growth since last review</dt><dd>${growth==null?'—':(growth>=0?'+':'')+growth.toFixed(2)}</dd></dl>
+  <div class="muted" style="margin-top:8px">Suggested outcome</div><div class="verdict ${cls}">${esc(v)}</div>
+  <ul class="why">${ck(avgNow!=null&&avgNow>=3,'Average score 3.0 or higher')}
+  ${ck(growthOk,'Proof of growth: +0.30 or more, 2+ skills moved up, or a new certification')}
+  ${ck(attOk,'Attendance meets standard')}${ck(!warn.startsWith('Final'),'No unresolved final warning')}</ul>
+  <p class="muted">Suggested by the CMC raise guide. Time on the job is not a factor.</p>`;
+}
+
+/* ---------- summary text ---------- */
+function summary(){
+ const F=FORMS[cur.form],R=ROLES[cur.role],d=data(),out=[`CMC ${F.title.toUpperCase()}`,`Job type: ${R.name}`,`Submitted: ${new Date().toLocaleString()}`,''];
+ const val=k=>{const v=d[k];return v==null?'':[].concat(v).join(', ')};
+ const line=(l,v)=>{if(v!=='')out.push(`${l}: ${v}`)};
+ const walk=f=>{const [t,id,label,o={}]=f;
+  if(t==='row')return id.forEach(walk);
+  if(t==='legend')return;
+  if(t==='calc'){if(id==='attCalc')line('Attendance rate',rec.rate==null?'':rec.rate.toFixed(1)+'% ('+rec.att+')');
+   if(id==='recCalc'){line('Average score',rec.avgNow==null?'':rec.avgNow.toFixed(2));line('Growth since last review',rec.growth==null?'':rec.growth.toFixed(2));line('Suggested outcome',rec.v||'')}return}
+  if(t==='skills')return o.items.forEach((s,i)=>line(s,d[id+i]!=null?LEVELS[+d[id+i]]:''));
+  if(t==='comp')return o.items.forEach((s,i)=>line(s,d[id+i]?`${d[id+i]}/5`+(d[id+'L'+i]?` (last: ${d[id+'L'+i]})`:''):''));
+  if(t==='rate')return line(label,d[id]?d[id]+'/5':'');
+  line(label,val(id));
+ };
+ for(const [h,fs] of F.sections(R)){out.push('== '+h+' ==');fs.forEach(walk);out.push('')}
+ return out.join('\n').trim();
+}
+const subj=()=>{const d=data();return `CMC ${FORMS[cur.form].title}: ${d.name||d.about||''}`.trim()};
+const smsHref=(num,body)=>`sms:${encodeURIComponent(num)}?&body=${encodeURIComponent(body)}`;
+const mailHref=(to,s,b)=>`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+async function copy(text,msgEl,ok){try{await navigator.clipboard.writeText(text);msgEl.textContent=ok}catch(e){msgEl.textContent='Copy was blocked. Press and hold the text below to select and copy it.'}}
+
+/* ---------- send-a-form panel ---------- */
+function linkFor(){
+ const u=new URL(location.href);u.search='';u.hash='';
+ const p=new URLSearchParams({form:$('s_form').value,role:$('s_role').value});
+ if($('s_about').value.trim())p.set('about',$('s_about').value.trim());
+ if($('s_rmail').value.trim())p.set('reply',$('s_rmail').value.trim());
+ if($('s_rsms').value.trim())p.set('sms',$('s_rsms').value.trim());
+ return u+'?'+p+'#'+$('s_form').value;
+}
+function updSend(){
+ const link=linkFor(),f=FORMS[$('s_form').value],about=$('s_about').value.trim();
+ const msg=`CMC ${f.title}${about&&$('s_form').value==='peer'?' for '+about:''}: please fill this out on your phone and tap "Finish & send" when done. ${link}`;
+ $('s_text').href=smsHref($('s_tphone').value.trim(),msg);
+ $('s_email').href=mailHref($('s_tmail').value.trim(),'CMC '+f.title,msg);
+ $('s_link').textContent=link;
+ store.set('cmcrev:sender',{rmail:$('s_rmail').value,rsms:$('s_rsms').value});
+}
+
+/* ---------- routing & events ---------- */
+function route(){
+ const h=location.hash.slice(1);
+ if(FORMS[h])cur.form=h;
+ render();
+}
+$('s_form').innerHTML=formOpts();$('s_role').innerHTML=roleOpts();
+const snd=store.get('cmcrev:sender');if(snd){$('s_rmail').value=snd.rmail||'';$('s_rsms').value=snd.rsms||''}
+if(qs.get('form')&&FORMS[qs.get('form')]){cur.form=qs.get('form');$('send').hidden=true}
+if(qs.get('role')&&ROLES[qs.get('role')])cur.role=qs.get('role');
+else{const lr=store.get('cmcrev:role');if(lr&&ROLES[lr])cur.role=lr}
+for(const id of ['s_form','s_role','s_about','s_rmail','s_rsms','s_tphone','s_tmail'])$(id).addEventListener('input',updSend);
+$('s_copy').addEventListener('click',()=>copy(linkFor(),$('s_link'),'Link copied: '+linkFor()));
+updSend();
+
+$('form').addEventListener('input',e=>{
+ if(e.target.id==='role'){cur.role=e.target.value;store.set('cmcrev:role',cur.role);render();return}
+ store.set(key(),data());calc();
+});
+$('form').addEventListener('submit',e=>{
+ e.preventDefault();
+ if(!$('form').reportValidity())return;
+ calc();
+ const text=summary();
+ $('summary').textContent=text;
+ $('d_email').href=mailHref(reply.email,subj(),text);
+ $('d_text').href=smsHref(reply.sms,text);
+ $('doneHint').textContent=reply.email||reply.sms?`Tap Email or Text to send your answers to CMC${reply.email?' ('+reply.email+')':''}. If neither opens, tap Copy and paste the answers into a message.`:'Tap Email or Text and enter the address or number your manager gave you. If neither opens, tap Copy and paste the answers into a message.';
+ $('d_msg').textContent='';
+ $('form').hidden=true;$('done').hidden=false;$('done').scrollIntoView();
+});
+$('d_copy').addEventListener('click',()=>copy($('summary').textContent,$('d_msg'),'Copied. Paste it into a text or email to CMC.'));
+$('d_dl').addEventListener('click',()=>{
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([$('summary').textContent],{type:'text/plain'}));
+  a.download=(subj().replace(/[^\w\- ]+/g,'').trim()||'cmc-review')+'.txt';document.body.appendChild(a);a.click();a.remove();
+  $('d_msg').textContent='If nothing downloaded, use Copy instead.'}catch(e){$('d_msg').textContent='Saving is blocked here. Use Copy instead.'}
+});
+$('d_back').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false});
+$('d_new').addEventListener('click',()=>{store.set(key(),null);render();scrollTo(0,0)});
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
